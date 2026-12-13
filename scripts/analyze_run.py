@@ -16,10 +16,6 @@ sys.path.insert(0, str(proj / "scripts"))
 from thresholds import micro_prf, predict  # noqa: E402
 
 
-def f1(p, r):
-    return 2 * p * r / (p + r) if p + r else 0.0
-
-
 def main():
     import torch
     from device import resolve_device
@@ -66,16 +62,16 @@ def main():
     for name, df in sets.items():
         y = df[cols].to_numpy()
         pr = P[name]
-        p, r, f = micro_prf(pr, y, thr_final)
+        f, p, r = micro_prf(pr, y, thr_final)
         pred = predict(pr, thr_final)
         k = y.sum(1)
         single, multi = k == 1, k > 1
-        ps, rs, _ = micro_prf(pr[single], y[single], thr_final)
-        pm, rm, _ = micro_prf(pr[multi], y[multi], thr_final)
+        fs, _, _ = micro_prf(pr[single], y[single], thr_final)
+        fm, _, _ = micro_prf(pr[multi], y[multi], thr_final)
         exact = (pred == y).all(1).mean()
         print(f"{name:14s} n={len(df):5d} micro-F1={f:.3f} P={p:.3f} R={r:.3f} exact={exact:.3f} "
               f"true lab/img={k.mean():.2f} pred lab/img={pred.sum(1).mean():.2f} "
-              f"| single-label F1={f1(ps, rs):.3f} multi-label F1={f1(pm, rm):.3f}")
+              f"| single-label F1={fs:.3f} multi-label F1={fm:.3f}")
         # by how many training images the class had in the subset
         parts = []
         for lo, hi in buckets:

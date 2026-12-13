@@ -32,14 +32,15 @@
 | Holdout tune-half micro-F1, global threshold 0.73 | 0.425 |
 | **Holdout report-half micro-F1, global threshold** | **0.405** |
 | **Holdout report-half micro-F1, per-class thresholds** | **0.452** (the unbiased number to compare runs with) |
-| Train sample (1,500) micro-F1, final thresholds | 0.759 |
-| Val micro-F1, final thresholds | 0.334 (thresholds tuned for the natural prior, not for the balanced val) |
+| Train sample (1,500) micro-F1, final thresholds | 0.745 (P 0.73, R 0.76) |
+| Val micro-F1, final thresholds | 0.369 (P 0.41, R 0.33; thresholds tuned for the natural prior, not for the balanced val) |
+| Holdout all 3,000 micro-F1, final thresholds | 0.481 (P 0.44, R 0.53; optimistic, because half of it tuned the thresholds) |
 | Test: predicted labels/img, top-1-fallback share, mean max-prob | 1.88, 0.18, 0.793 (val 2.06 / 0.18 / 0.798; holdout 1.76 / 0.17 / 0.789): no shift detected |
 | Test-time augmentation (--tta) | not evaluated |
 | Public leaderboard micro-F1 | not submitted |
 
 ### Findings
-- **Overfitting:** train F1 0.76 against val 0.39. Val loss doubled from epoch 4 to 6. About 9k images is too little for this model with only mild augmentation.
+- **Overfitting:** train F1 0.75 against val 0.39. Val loss doubled from epoch 4 to 6. About 9k images is too little for this model with only mild augmentation.
 - **The frequent classes were starved by the 50/class soft cap.** They carry most of the micro-F1 on natural data, yet water had 99 of 2,928 images in training and coffee 78 of 1,406. On the holdout these classes have good recall (0.65–0.90) but low precision (bread-white 0.37, bread-wholemeal 0.36, coffee 0.41). The model also over-predicts: 1.76 labels/img against 1.46 true.
 - **The training prior does not match the natural one:** 2.5 labels/img and 70% multi-label in training, against 1.46 and 27% on the holdout.
 
