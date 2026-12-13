@@ -1,0 +1,26 @@
+# competition data and derived data (regenerate with scripts/; hashes in docs/evaluation)
+images_train/
+images_test/
+train_onehot.csv
+categories_new.csv
+data/
+submission*.csv
+
+# training outputs: model weights, metrics, logs
+runs/
+*.pt
+*.npz
+*.log
+
+# environment and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.tmp
+
+# secrets
+.env
+.env.*

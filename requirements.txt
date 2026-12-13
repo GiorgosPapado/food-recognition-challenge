@@ -1,0 +1,9 @@
+# Tested with torch 2.14.1+cu130 / torchvision 0.29.1+cu130 (RTX 3060). Install torch FIRST from the
+# CUDA index (it is not pinned below on purpose; use the build matching your driver):
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu130
+# torchvision is not imported by these scripts. The CPU-only torch wheel works for tests only.
+timm==1.0.32
+pandas==3.1.2
+numpy==2.5.4
+pillow==13.0.0
+pytest==9.2.0
